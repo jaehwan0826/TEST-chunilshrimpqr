@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>천일냉동 새우볶음밥 300g | 이전 버전</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Pretendard', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'Noto Sans KR', 'sans-serif']
+          },
+          colors: {
+            chunil: {
+              red: '#E60012',
+              blue: '#004199',
+              ink: '#221815',
+              surface: '#F5F6F8'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #FDF6F3;
+      background-image: radial-gradient(#E8B4A2 0.75px, transparent 0.75px);
+      background-size: 18px 18px;
+      color: #221815;
+    }
+    .bar-fill {
+      transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#E60012]/10 selection:text-[#E60012]">
+
+  <!-- 모바일 프레임 컨테이너 -->
+  <div class="mx-auto max-w-[480px] min-h-screen bg-white shadow-xl overflow-hidden flex flex-col">
+
+    <!-- 1. Hero Header -->
+    <header class="relative px-5 pt-6 pb-5 bg-gradient-to-b from-[#FFF3EE] to-white border-b border-gray-100">
+      <div class="flex items-center justify-between mb-3">
+        <span class="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-[11px] font-bold text-[#221815] shadow-sm border border-gray-100">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#E60012]"></span>
+          Since 1974 · 천일냉동
+        </span>
+        <label class="cursor-pointer inline-flex items-center gap-1.5 rounded-lg bg-white/80 px-1.5 py-0.5 border border-transparent hover:border-gray-200 transition" title="클릭하여 로고 이미지 변경">
+          <img id="brandLogoImg" src="image_dd290f.png" alt="천일냉동 로고" class="h-10 w-auto object-contain"
+               onerror="this.classList.add('hidden'); document.getElementById('brandLogoFallback').classList.remove('hidden');" />
+          <span id="brandLogoFallback" class="hidden text-[11px] font-semibold text-gray-400">천일냉동 로고</span>
+          <input type="file" accept="image/*" class="hidden" onchange="applyLocalLogo(event)" />
+        </label>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <span class="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-red-50 border border-red-100">
+          <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="#E60012" stroke-width="2" stroke-linecap="round">
+            <path d="M16 9c-1-3-4-4-7-2-3 2-4 5-2 8 1.5 2.5 4.5 3.5 7 2.5 1.8-.8 2.2-2.5 1-4"/>
+            <circle cx="14" cy="8.5" r="0.8" fill="#E60012"/>
+          </svg>
+        </span>
+        <h1 id="productTitle" class="text-[26px] font-extrabold tracking-tight text-[#221815]">천일냉동 새우볶음밥</h1>
+      </div>
+      <p id="productSubMeta" class="mt-1.5 text-sm font-medium text-gray-500">300 g (490 kcal) · -18 ℃ 이하 냉동보관</p>
+
+      <!-- USP 칩 -->
+      <div id="uspContainer" class="mt-4 flex flex-wrap gap-1.5"></div>
+
+      <!-- 포장지 쇼케이스 (전면 / 후면 / 제품정보 3단 전환) -->
+      <div class="mt-5 rounded-2xl bg-white border border-gray-200/80 shadow-sm overflow-hidden">
+        <div class="flex items-center justify-between px-3.5 py-2.5 border-b border-gray-100 bg-gray-50/70">
+          <div class="inline-flex rounded-lg bg-gray-200/70 p-0.5 text-[11px] font-bold">
+            <button id="tab-front" type="button" onclick="switchPack('front')" class="px-2.5 py-1 rounded-md bg-[#221815] text-white transition">전면</button>
+            <button id="tab-back" type="button" onclick="switchPack('back')" class="px-2.5 py-1 rounded-md text-gray-600 transition">후면</button>
+            <button id="tab-info" type="button" onclick="switchPack('info')" class="px-2.5 py-1 rounded-md text-gray-600 transition">제품정보</button>
+          </div>
+          <label class="cursor-pointer rounded-full bg-red-50 px-2.5 py-1 text-[10px] font-bold text-[#E60012] border border-red-100 hover:bg-red-100 transition">
+            실물 이미지 적용
+            <input type="file" accept="image/*" class="hidden" onchange="applyLocalPack(event)" />
+          </label>
+        </div>
+        <div class="relative p-4 flex items-center justify-center min-h-[280px] bg-gradient-to-b from-gray-50 to-white">
+          <img id="packPreviewImg" src="천일냉동새우볶음밥_300g_전면_3.jpg" alt="천일냉동 새우볶음밥 포장지"
+               class="mx-auto block max-h-[300px] w-auto object-contain rounded-lg drop-shadow-md"
+               onerror="this.classList.add('hidden'); document.getElementById('packEmptyMsg').classList.remove('hidden');" />
+          <div id="packEmptyMsg" class="hidden w-full max-w-[260px] py-10 px-4 rounded-xl border-2 border-dashed border-gray-300 bg-white text-center">
+            <p class="text-xs font-bold text-gray-700">포장지 원본 배치 영역</p>
+            <p id="packFileLabel" class="mt-1 text-[11px] font-mono text-gray-400">천일냉동새우볶음밥_300g_전면_3.jpg</p>
+            <p class="mt-2 text-[10px] text-gray-400">우측 상단 <strong>실물 이미지 적용</strong> 버튼으로<br/>내 PC의 이미지를 바로 넣어볼 수 있습니다.</p>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 2. 상단 고정 앵커 탭 -->
+    <nav class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-gray-200 px-3">
+      <div class="grid grid-cols-4 text-center text-[12px] font-bold text-gray-500">
+        <a href="#features" class="py-3 hover:text-[#E60012] transition">핵심특징</a>
+        <a href="#cooking" class="py-3 hover:text-[#E60012] transition">조리방법</a>
+        <a href="#nutrition" class="py-3 hover:text-[#E60012] transition">영양정보</a>
+        <a href="#legal" class="py-3 hover:text-[#E60012] transition">법적표시사항</a>
+      </div>
+    </nav>
+
+    <!-- 3. 핵심특징 -->
+    <section id="features" class="px-5 py-7 border-b border-gray-100">
+      <div class="flex items-center gap-3 mb-4">
+        <h2 class="text-[17px] font-extrabold text-[#221815] whitespace-nowrap">핵심특징 <span class="text-[13px] font-semibold text-gray-400">(Key Points)</span></h2>
+        <div class="h-px flex-1 bg-gray-200"></div>
+      </div>
+      <div id="featuresContainer" class="grid grid-cols-3 text-center divide-x divide-gray-200"></div>
+    </section>
+
+    <!-- 4. 조리방법 탭 -->
+    <section id="cooking" class="px-5 py-7 border-b border-gray-100">
+      <h2 class="text-[17px] font-extrabold text-[#221815] mb-3.5">조리방법</h2>
+      <div class="grid grid-cols-2 gap-1.5 rounded-xl bg-gray-100 p-1 mb-4">
+        <button id="cook-pan-btn" type="button" onclick="switchCook('pan')" class="py-2 rounded-lg bg-white text-[13px] font-bold text-[#221815] shadow-sm transition">프라이팬 조리</button>
+        <button id="cook-mw-btn" type="button" onclick="switchCook('mw')" class="py-2 rounded-lg text-[13px] font-bold text-gray-500 transition">전자레인지 조리</button>
+      </div>
+      <div id="cook-pan-box" class="rounded-2xl bg-[#FFF8F5] border border-red-100 p-4 text-sm leading-relaxed text-gray-700">
+        <p class="font-extrabold text-[#221815] mb-1">프라이팬 조리방법 (약 4~5분)</p>
+        프라이팬에 기름을 두르고 달군 후, 냉동상태의 볶음밥을 넣고 중불에서 약 <strong>4 ~ 5분</strong> 조리하십시오.
+      </div>
+      <div id="cook-mw-box" class="hidden rounded-2xl bg-blue-50/60 border border-blue-100 p-4 text-sm leading-relaxed text-gray-700">
+        <p class="font-extrabold text-[#221815] mb-1">전자레인지 조리방법</p>
+        냉동상태의 볶음밥을 전자레인지용 용기에 담고 랩을 씌운 후 조리하십시오.
+        <div class="mt-2.5 flex gap-2 text-xs font-bold">
+          <span class="rounded-lg bg-white px-3 py-1.5 border border-blue-100 text-[#004199]">700 W | 약 4분</span>
+          <span class="rounded-lg bg-white px-3 py-1.5 border border-blue-100 text-[#004199]">1000 W | 약 3분</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 영양정보 (막대 그래프 자동 계산) -->
+    <section id="nutrition" class="px-5 py-7 border-b border-gray-100">
+      <div class="flex items-end justify-between mb-4">
+        <div>
+          <h2 class="text-[17px] font-extrabold text-[#221815]">영양정보</h2>
+          <p class="text-[11px] text-gray-400 mt-0.5">총 내용량 300 g 당 · 1일 기준치(2,000 kcal) 비율</p>
+        </div>
+        <span class="text-[22px] font-black text-[#E60012]">490 <span class="text-xs font-bold text-gray-500">kcal</span></span>
+      </div>
+      <div id="nutritionContainer" class="space-y-3"></div>
+    </section>
+
+    <!-- 6. 법적 표시사항 -->
+    <section id="legal" class="px-5 py-7 bg-[#F8F9FA]">
+      <h2 class="text-[17px] font-extrabold text-[#221815] mb-3.5">식품위생법에 의한 한글표시사항</h2>
+      <div id="legalContainer" class="rounded-2xl bg-white border border-gray-200 overflow-hidden divide-y divide-gray-100 text-[12px]"></div>
+      <p id="cautionBox" class="mt-4 rounded-xl bg-gray-100 p-3.5 text-[11px] leading-relaxed text-gray-500"></p>
+    </section>
+
+    <!-- 7. QR코드 테스트 -->
+    <section class="px-5 py-6 bg-white border-t border-gray-100 text-center">
+      <p class="text-[10px] font-bold uppercase tracking-widest text-[#E60012]">QR Code Test</p>
+      <h3 class="text-[14px] font-extrabold text-[#221815] mt-0.5">모바일 스캔 테스트용 QR코드</h3>
+      <div class="mx-auto my-3 flex h-[152px] w-[152px] items-center justify-center rounded-xl bg-white p-2 border border-gray-200 shadow-sm">
+        <div id="qrcode"></div>
+      </div>
+      <div class="flex gap-2">
+        <input id="qrUrlInput" type="url" value="https://profound-fudge-00a1f8.netlify.app"
+               class="flex-1 rounded-lg border border-gray-200 px-3 py-2 text-[11px] focus:border-[#E60012] focus:outline-none" />
+        <button type="button" onclick="generateQRCode()" class="rounded-lg bg-[#221815] px-3 py-2 text-[11px] font-bold text-white">갱신</button>
+        <button type="button" onclick="downloadQRCode()" class="rounded-lg bg-[#E60012] px-3 py-2 text-[11px] font-bold text-white">PNG</button>
+      </div>
+    </section>
+
+    <footer class="bg-[#221815] px-5 py-4 text-center text-[11px] text-gray-300">
+      천일식품(주) 고객지원실 <strong class="text-white">080-929-1001</strong> (수신자 요금부담)
+    </footer>
+  </div>
+
+  <script>
+    const PRODUCT_DATA = {
+      title: '천일냉동 새우볶음밥',
+      subMeta: '300 g (490 kcal) · -18 ℃ 이하 냉동보관',
+      usps: [
+        { text: '새우 11.08%', style: 'bg-red-50 text-[#E60012] border-red-100' },
+        { text: '새우젓 0.55%', style: 'bg-red-50 text-[#E60012] border-red-100' },
+        { text: 'HACCP 인증', style: 'bg-blue-50 text-[#004199] border-blue-100' },
+        { text: '냉동상태 바로 조리', style: 'bg-gray-100 text-gray-700 border-gray-200' }
+      ],
+      images: {
+        front: '천일냉동새우볶음밥_300g_전면_3.jpg',
+        back: '천일냉동새우볶음밥_300g_후면_3.jpg',
+        info: '천일냉동새우볶음밥_300g_제품정보_3.jpg'
+      },
+      features: [
+        {
+          title: '탱글탱글 통새우<br><span class="text-[#E60012]">(새우 11.08%)</span>',
+          desc: '고소하고 씹는 맛이<br>살아있는 통새우',
+          svg: `<svg viewBox="0 0 64 64" fill="none" class="w-12 h-12 mx-auto">
+                  <path d="M42 20C39 11 28 8 19 13C10 18 7 29 12 39C16 47 26 52 35 49C41 47 43 41 38 36C34 32 27 32 24 35" fill="#F29B7B" stroke="#3D261C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M22 18C26 22 28 28 27 34M16 26C21 28 26 30 30 34" stroke="#3D261C" stroke-width="1.6" stroke-linecap="round"/>
+                  <path d="M42 20L54 14M42 20L55 23" stroke="#3D261C" stroke-width="1.8" stroke-linecap="round"/>
+                  <circle cx="36" cy="18" r="2" fill="#3D261C"/>
+                  <path d="M35 49L42 56L45 48L51 50L44 43" fill="#E36E4B" stroke="#3D261C" stroke-width="2" stroke-linejoin="round"/>
+                </svg>`
+        },
+        {
+          title: '엄선된 재료와<br>고소한 풍미',
+          desc: '대파, 양파, 당근,<br>스위트콘, 홍피망',
+          svg: `<svg viewBox="0 0 64 64" fill="none" class="w-12 h-12 mx-auto">
+                  <path d="M40 30L54 22L48 36L32 48L40 30Z" fill="#EE8A47" stroke="#3D261C" stroke-width="2" stroke-linejoin="round"/>
+                  <rect x="28" y="24" width="16" height="16" rx="6" fill="#F2C85B" stroke="#3D261C" stroke-width="2"/>
+                  <path d="M36 24V19" stroke="#5A8C4A" stroke-width="2.5" stroke-linecap="round"/>
+                  <circle cx="24" cy="36" r="10" fill="#FAF0DC" stroke="#3D261C" stroke-width="2"/>
+                  <path d="M24 26C21 20 18 16 14 14" stroke="#5A8C4A" stroke-width="2.5" stroke-linecap="round"/>
+                  <circle cx="42" cy="18" r="7" fill="#7DA85B" stroke="#3D261C" stroke-width="2"/>
+                </svg>`
+        },
+        {
+          title: '4분 초간편<br>완성 조리',
+          desc: '언제 어디서나<br>간편하고 든든하게',
+          svg: `<svg viewBox="0 0 64 64" fill="none" class="w-12 h-12 mx-auto">
+                  <circle cx="32" cy="35" r="19" fill="#FAF5EE" stroke="#3D261C" stroke-width="2.2"/>
+                  <path d="M32 35L32 22" stroke="#E60012" stroke-width="3" stroke-linecap="round"/>
+                  <path d="M32 35L42 35" stroke="#3D261C" stroke-width="2.5" stroke-linecap="round"/>
+                  <rect x="27" y="10" width="10" height="5" rx="2" fill="#E36E4B" stroke="#3D261C" stroke-width="2"/>
+                  <path d="M46 18L50 14" stroke="#3D261C" stroke-width="2.5" stroke-linecap="round"/>
+                  <circle cx="32" cy="35" r="2.5" fill="#3D261C"/>
+                </svg>`
+        }
+      ],
+      nutrition: [
+        { label: '나트륨', value: '1,110 mg', pct: 56, color: 'bg-[#E60012]' },
+        { label: '탄수화물', value: '92 g', pct: 28, color: 'bg-[#004199]' },
+        { label: '당류', value: '7 g', pct: 7, color: 'bg-sky-400' },
+        { label: '지방', value: '7.1 g', pct: 13, color: 'bg-amber-500' },
+        { label: '트랜스지방', value: '0 g', pct: 0, color: 'bg-gray-300' },
+        { label: '포화지방', value: '1 g', pct: 6, color: 'bg-amber-400' },
+        { label: '콜레스테롤', value: '55.6 mg', pct: 19, color: 'bg-orange-400' },
+        { label: '단백질', value: '14.2 g', pct: 26, color: 'bg-emerald-500' }
+      ],
+      legal: [
+        ['제품명', '천일냉동 새우볶음밥'],
+        ['식품유형', '즉석조리식품(가열하여 섭취하는 냉동식품)'],
+        ['제조업소', '천일식품(주) 인천광역시 남동구 앵고개로 426'],
+        ['품목보고번호', '199301993491226'],
+        ['내용량', '300 g (490 kcal)'],
+        ['소비기한', '후면표기일까지'],
+        ['보관/해동방법', '-18 ℃ 이하 냉동보관 / 냉동상태로 조리'],
+        ['포장재질', '폴리에틸렌(내면) · 분리배출: 비닐류 OTHER'],
+        ['원재료명', '쌀(외국산), 정제수, 새우(베트남산), 양파(중국산), 알가열제품, 대파, 채종유, 스위트콘, 당근, 홍피망, 소스1, 표고버섯, 설탕, 마늘, 정제소금, 소스2, 새우젓(베트남산), 양조간장, 참기름, 복합조미식품, L-글루탐산나트륨(향미증진제), 흑후추'],
+        ['알레르기 유발물질', '알류(계란), 우유, 대두, 밀, 새우, 닭고기, 조개류(굴) 함유'],
+        ['교차오염 주의', '이 제품은 메밀, 땅콩, 고등어, 게, 돼지고기, 복숭아, 토마토, 아황산류, 호두, 쇠고기, 오징어, 조개류(전복,홍합 포함), 잣을 사용한 제품과 같은 제조시설에서 제조하고 있습니다.'],
+        ['고객지원실', '080-929-1001 (수신자 요금부담) · 반품/교환: 제조업소']
+      ],
+      caution: '※ 이미 냉동된 바 있으니 해동 후 재냉동 시키지마시기 바랍니다. 개봉 시 손이 베이지 않도록 주의하십시오. 뜨거운 불로 조리 시 데이지 않도록 주의하십시오. 부정·불량 식품신고는 국번없이 1399.'
+    };
+
+    let currentPack = 'front';
+
+    function renderProductData() {
+      document.getElementById('productTitle').textContent = PRODUCT_DATA.title;
+      document.getElementById('productSubMeta').textContent = PRODUCT_DATA.subMeta;
+      document.getElementById('uspContainer').innerHTML = PRODUCT_DATA.usps
+        .map(u => `<span class="px-2.5 py-1 rounded-lg border text-[11px] font-bold ${u.style}">${u.text}</span>`).join('');
+      document.getElementById('featuresContainer').innerHTML = PRODUCT_DATA.features
+        .map(f => `<div class="px-2"><div class="mb-2.5 flex h-14 w-14 mx-auto items-center justify-center">${f.svg}</div><h3 class="text-[12px] font-extrabold text-[#221815] leading-snug">${f.title}</h3><p class="mt-1 text-[11px] text-gray-500 leading-relaxed">${f.desc}</p></div>`).join('');
+      document.getElementById('nutritionContainer').innerHTML = PRODUCT_DATA.nutrition
+        .map(n => `<div><div class="flex justify-between text-[12px] mb-1"><span class="font-bold text-[#221815]">${n.label} <span class="font-normal text-gray-500">${n.value}</span></span><span class="font-extrabold text-[#221815]">${n.pct}%</span></div><div class="h-2 w-full rounded-full bg-gray-100 overflow-hidden"><div class="bar-fill h-full rounded-full ${n.color}" style="width:${Math.min(n.pct, 100)}%"></div></div></div>`).join('');
+      document.getElementById('legalContainer').innerHTML = PRODUCT_DATA.legal
+        .map(([k, v]) => `<div class="flex"><div class="w-[96px] shrink-0 bg-gray-50 px-3 py-2.5 font-bold text-[#221815]">${k}</div><div class="px-3 py-2.5 text-gray-600 leading-relaxed">${v}</div></div>`).join('');
+      document.getElementById('cautionBox').textContent = PRODUCT_DATA.caution;
+    }
+
+    function switchPack(mode) {
+      currentPack = mode;
+      ['front', 'back', 'info'].forEach(m => {
+        const btn = document.getElementById('tab-' + m);
+        btn.className = m === mode
+          ? 'px-2.5 py-1 rounded-md bg-[#221815] text-white transition'
+          : 'px-2.5 py-1 rounded-md text-gray-600 transition';
+      });
+      const img = document.getElementById('packPreviewImg');
+      const empty = document.getElementById('packEmptyMsg');
+      const label = document.getElementById('packFileLabel');
+      img.classList.remove('hidden');
+      empty.classList.add('hidden');
+      label.textContent = PRODUCT_DATA.images[mode];
+      img.src = PRODUCT_DATA.images[mode];
+    }
+
+    function applyLocalPack(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        PRODUCT_DATA.images[currentPack] = ev.target.result;
+        const img = document.getElementById('packPreviewImg');
+        img.classList.remove('hidden');
+        document.getElementById('packEmptyMsg').classList.add('hidden');
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function applyLocalLogo(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const img = document.getElementById('brandLogoImg');
+        img.classList.remove('hidden');
+        document.getElementById('brandLogoFallback').classList.add('hidden');
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function switchCook(type) {
+      const isPan = type === 'pan';
+      document.getElementById('cook-pan-box').classList.toggle('hidden', !isPan);
+      document.getElementById('cook-mw-box').classList.toggle('hidden', isPan);
+      document.getElementById('cook-pan-btn').className = isPan ? 'py-2 rounded-lg bg-white text-[13px] font-bold text-[#221815] shadow-sm transition' : 'py-2 rounded-lg text-[13px] font-bold text-gray-500 transition';
+      document.getElementById('cook-mw-btn').className = !isPan ? 'py-2 rounded-lg bg-white text-[13px] font-bold text-[#221815] shadow-sm transition' : 'py-2 rounded-lg text-[13px] font-bold text-gray-500 transition';
+    }
+
+    function generateQRCode() {
+      const container = document.getElementById('qrcode');
+      const input = document.getElementById('qrUrlInput');
+      if (!container || !input || typeof QRCode === 'undefined') return;
+      container.innerHTML = '';
+      new QRCode(container, {
+        text: input.value.trim() || window.location.href,
+        width: 136, height: 136,
+        colorDark: '#221815', colorLight: '#FFFFFF',
+        correctLevel: QRCode.CorrectLevel.H
+      });
+    }
+
+    function downloadQRCode() {
+      const container = document.getElementById('qrcode');
+      const canvas = container ? container.querySelector('canvas') : null;
+      const img = container ? container.querySelector('img') : null;
+      const url = canvas ? canvas.toDataURL('image/png') : (img ? img.src : null);
+      if (!url) return;
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = '천일냉동_새우볶음밥_300g_QR.png';
+      a.click();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderProductData();
+      generateQRCode();
+    });
+  </script>
+</body>
+</html>
